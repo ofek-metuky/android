@@ -54,7 +54,7 @@ class TLSHelper @Inject constructor(private val clientCertificateManager: Client
         val sslContext = SSLContext.getInstance("TLS")
         sslContext.init(arrayOf(getMTLSKeyManagerForOKHTTP()), arrayOf(handshakeTrustManager), null)
 
-        builder.sslSocketFactory(sslContext.socketFactory, platformTrustManager)
+        builder.sslSocketFactory(sslContext.socketFactoryWithHybridKeyAgreement(), platformTrustManager)
     }
 
     /**
